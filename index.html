@@ -285,13 +285,14 @@
             if (storedNotes) savedNotesMap = JSON.parse(storedNotes);
 
             const noteIds = Object.keys(savedNotesMap);
+            const bounds = typeof getViewportBounds === 'function' ? getViewportBounds() : null;
 
             if (noteIds.length > 0) {
                 noteIds.forEach((id) => {
-                    spawnNotepad(id);
+                    spawnNotepad(id, "", null, bounds);
                 });
             } else {
-                spawnNotepad(null, "Welcome to the Web App Notepad!\n\n1. You can drag me.\n2. You can resize me from the bottom right.\n3. Click 'Note' above to rename me.\n4. Click 'New Note' in the dock to add more.");
+                spawnNotepad(null, "Welcome to the Web App Notepad!\n\n1. You can drag me.\n2. You can resize me from the bottom right.\n3. Click 'Note' above to rename me.\n4. Click 'New Note' in the dock to add more.", null, bounds);
             }
         }
 
@@ -343,7 +344,8 @@
             showCustomToast("All notes cleared!");
         }
 
-        function spawnNotepad(existingId = null, initialText = "", customTitle = null) {
+        function spawnNotepad(existingId = null, initialText = "", customTitle = null, cachedBounds = null) {
+            const isExistingNote = Boolean(existingId && savedNotesMap[existingId]);
             const noteId = existingId || 'note_' + Date.now();
             let noteData = savedNotesMap[noteId];
 
@@ -357,7 +359,7 @@
             }
 
             savedNotesMap[noteId] = noteData;
-            if (!isPlayground) {
+            if (!isPlayground && !isExistingNote) {
                 localStorage.setItem('webapp_savedNotesMap', JSON.stringify(savedNotesMap));
             }
 
@@ -366,12 +368,18 @@
             noteEl.dataset.noteId = noteId;
             noteEl.dataset.theme = notepadPrefs.theme || 'light';
 
+            const bounds = cachedBounds || (typeof getViewportBounds === 'function' ? getViewportBounds() : { minX: 10, minY: 50, footerTop: window.innerHeight });
+
+            const vw = window.innerWidth;
+            const vh = window.innerHeight;
+            const isMobile = vw <= 640;
+            const knownW = noteData.width !== undefined ? noteData.width : (isMobile ? Math.max(260, vw - 20) : Math.min(600, vw - 20));
+            const knownH = noteData.height !== undefined ? noteData.height : (isMobile ? Math.min(vh * 0.6, 420) : Math.min(360, vh - 140));
+
             if (noteData.left !== undefined && noteData.top !== undefined) {
                 noteEl.style.left = noteData.left + 'px';
                 noteEl.style.top = noteData.top + 'px';
             } else {
-                const bounds = typeof getViewportBounds === 'function' ? getViewportBounds() : { minY: 50 };
-                const isMobile = window.innerWidth <= 640;
                 if (isMobile) {
                     const count = document.querySelectorAll('.custom-floating-notepad').length;
                     const offset = (count * 15) % 60;
@@ -388,22 +396,31 @@
                 noteEl.style.width = noteData.width + 'px';
                 noteEl.style.height = noteData.height + 'px';
             }
-            
-            // Enforce constraints immediately
+
             if (typeof applyNoteConstraints === 'function') {
-                applyNoteConstraints(noteEl);
+                applyNoteConstraints(noteEl, bounds, knownW, knownH);
             }
 
             noteEl.style.zIndex = ++activeZIndex;
             
-            const resizeObserver = new ResizeObserver(() => {
-                if (typeof applyNoteConstraints === 'function') {
-                    applyNoteConstraints(noteEl);
+            let isInitialMount = true;
+            const resizeObserver = new ResizeObserver((entries) => {
+                if (isInitialMount) {
+                    isInitialMount = false;
+                    return;
                 }
-                savedNotesMap[noteId].width = noteEl.offsetWidth;
-                savedNotesMap[noteId].height = noteEl.offsetHeight;
-                if (!isPlayground) {
-                    localStorage.setItem('webapp_savedNotesMap', JSON.stringify(savedNotesMap));
+                const entry = entries[0];
+                const rawW = entry?.borderBoxSize?.[0]?.inlineSize ?? noteEl.offsetWidth;
+                const rawH = entry?.borderBoxSize?.[0]?.blockSize ?? noteEl.offsetHeight;
+                const constrained = typeof applyNoteConstraints === 'function'
+                    ? applyNoteConstraints(noteEl, null, rawW, rawH)
+                    : { width: rawW, height: rawH };
+                if (savedNotesMap[noteId].width !== constrained.width || savedNotesMap[noteId].height !== constrained.height) {
+                    savedNotesMap[noteId].width = constrained.width;
+                    savedNotesMap[noteId].height = constrained.height;
+                    if (!isPlayground) {
+                        localStorage.setItem('webapp_savedNotesMap', JSON.stringify(savedNotesMap));
+                    }
                 }
             });
             resizeObserver.observe(noteEl);
@@ -716,49 +733,45 @@
             };
         }
 
-        function applyNoteConstraints(noteEl) {
-            const bounds = getViewportBounds(noteEl);
+        function applyNoteConstraints(noteEl, cachedBounds = null, knownWidth = null, knownHeight = null) {
+            // 1. Read all layout metrics BEFORE writing any styles (prevents forced reflow)
+            const bounds = cachedBounds || getViewportBounds(noteEl);
+            const vw = window.innerWidth;
+            const isMobile = vw <= 640;
             let currentLeft = parseFloat(noteEl.style.left || 0);
             let currentTop = parseFloat(noteEl.style.top || 0);
-            const isMobile = window.innerWidth <= 640;
-            
-            // 1. Minimum position safety
+            const rawWidth = knownWidth !== null ? knownWidth : noteEl.offsetWidth;
+            const rawHeight = knownHeight !== null ? knownHeight : noteEl.offsetHeight;
+
+            // 2. Pure math calculations (zero DOM access)
             if (currentTop < bounds.minY) currentTop = bounds.minY;
             if (currentLeft < bounds.minX) currentLeft = bounds.minX;
-            
-            // 2. Responsive max dimensions
-            const maxAvailableWidth = Math.max(260, window.innerWidth - 20);
+
+            const maxAvailableWidth = Math.max(260, vw - 20);
             const maxAvailableHeight = Math.max(180, bounds.footerTop - bounds.minY - 15);
-            
-            let maxWidth = Math.max(260, window.innerWidth - currentLeft - 10);
-            let maxHeight = Math.max(180, bounds.footerTop - currentTop - 10);
-            
-            if (isMobile) {
-                maxWidth = maxAvailableWidth;
-                maxHeight = maxAvailableHeight;
-            }
-            
-            noteEl.style.maxWidth = maxWidth + 'px';
-            noteEl.style.maxHeight = maxHeight + 'px';
-            
-            // 3. Clamp current dimensions if exceeding screen
-            if (noteEl.offsetWidth > window.innerWidth - 16) {
-                noteEl.style.width = (window.innerWidth - 16) + 'px';
-            }
-            
-            const elWidth = noteEl.offsetWidth;
-            const elHeight = noteEl.offsetHeight;
-            
-            const maxX = Math.max(bounds.minX, window.innerWidth - elWidth - 8);
+            const maxWidth = isMobile ? maxAvailableWidth : Math.max(260, vw - currentLeft - 10);
+            const maxHeight = isMobile ? maxAvailableHeight : Math.max(180, bounds.footerTop - currentTop - 10);
+
+            const needsWidthClamp = rawWidth > vw - 16;
+            const elWidth = needsWidthClamp ? (vw - 16) : Math.min(rawWidth, maxWidth);
+            const elHeight = Math.min(rawHeight, maxHeight);
+
+            const maxX = Math.max(bounds.minX, vw - elWidth - 8);
             const maxY = Math.max(bounds.minY, bounds.footerTop - elHeight - 8);
-            
+
             currentLeft = Math.max(bounds.minX, Math.min(currentLeft, maxX));
             currentTop = Math.max(bounds.minY, Math.min(currentTop, maxY));
-            
+
+            // 3. Batch all style writes together at the end
+            noteEl.style.maxWidth = maxWidth + 'px';
+            noteEl.style.maxHeight = maxHeight + 'px';
+            if (needsWidthClamp) {
+                noteEl.style.width = elWidth + 'px';
+            }
             noteEl.style.left = currentLeft + 'px';
             noteEl.style.top = currentTop + 'px';
-            
-            return { x: currentLeft, y: currentTop };
+
+            return { x: currentLeft, y: currentTop, width: elWidth, height: elHeight };
         }
 
         function validateDockPosition() {
@@ -776,8 +789,17 @@
         
         function validateAllBounds() {
             validateDockPosition();
-            document.querySelectorAll('.custom-floating-notepad').forEach(note => {
-                applyNoteConstraints(note);
+            const notes = document.querySelectorAll('.custom-floating-notepad');
+            if (!notes.length) return;
+            const bounds = getViewportBounds();
+            // Batch-read dimensions first, then batch-write constraints
+            const measurements = Array.from(notes, note => ({
+                note,
+                w: note.offsetWidth,
+                h: note.offsetHeight
+            }));
+            measurements.forEach(({ note, w, h }) => {
+                applyNoteConstraints(note, bounds, w, h);
             });
         }
 
@@ -938,10 +960,7 @@
         }
 
         initializeApp();
-        requestAnimationFrame(() => {
-            validateAllBounds();
-        });
-        window.addEventListener('load', validateAllBounds);
+        if (savedDockPos) validateDockPosition();
     </script>
 
 </body>
