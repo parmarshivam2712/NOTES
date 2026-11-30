@@ -161,10 +161,12 @@
 }
 
 html {
-    overflow-y: scroll; /* Ensures consistent scrollbar gutter across all pages */
+    overflow-y: scroll;
+    /* Ensures consistent scrollbar gutter across all pages */
 }
 
-html, body {
+html,
+body {
     max-width: 100%;
     overflow-x: hidden;
 }
@@ -858,7 +860,8 @@ body {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    flex-wrap: wrap; /* Prevents navbar from pushing out page width */
+    flex-wrap: wrap;
+    /* Prevents navbar from pushing out page width */
     gap: 12px;
     box-sizing: border-box;
 }
@@ -887,7 +890,8 @@ body {
 .nav-links {
     display: flex;
     align-items: center;
-    flex-wrap: wrap; /* Allows menu items to stack on narrow screens */
+    flex-wrap: wrap;
+    /* Allows menu items to stack on narrow screens */
     gap: 12px;
     max-width: 100%;
 }
@@ -937,14 +941,12 @@ body {
 
 /* Page Transition Animations */
 body {
-    opacity: 0;
-    transform: translateY(8px);
-    transition: opacity 0.3s cubic-bezier(0.25, 1, 0.5, 1), transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+    opacity: 1;
+    transition: opacity 0.25s cubic-bezier(0.25, 1, 0.5, 1), transform 0.25s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
 body.page-loaded {
     opacity: 1;
-    transform: translateY(0);
 }
 
 body.page-leaving {
@@ -957,11 +959,13 @@ body.page-leaving {
     background: #070a12;
     border-top: 1px solid rgba(255, 255, 255, 0.08);
     padding: 40px 24px 32px;
-    margin-top: auto; /* Push footer to bottom on short pages */
+    margin-top: auto;
+    /* Push footer to bottom on short pages */
     width: 100%;
     position: relative;
     z-index: 999999;
-    order: 99; /* Ensure it stays below all other flex items */
+    order: 99;
+    /* Ensure it stays below all other flex items */
 }
 
 .footer-container {
@@ -1032,6 +1036,7 @@ body.page-leaving {
 
 /* 1. Large Desktops (Above 1200px) */
 @media (min-width: 1201px) {
+
     .nav-container,
     .contact-container,
     .about-grid,
@@ -1046,13 +1051,13 @@ body.page-leaving {
     .nav-container {
         padding: 0 24px;
     }
-    
+
     .contact-container {
         grid-template-columns: 1fr;
         gap: 32px;
     }
 
-    .about-grid, 
+    .about-grid,
     .features-grid {
         grid-template-columns: repeat(2, 1fr);
         gap: 20px;
@@ -1103,7 +1108,7 @@ body.page-leaving {
         justify-content: center;
     }
 
-    .about-grid, 
+    .about-grid,
     .features-grid {
         grid-template-columns: 1fr;
     }
@@ -1136,7 +1141,8 @@ body.page-leaving {
     }
 
     .site-footer {
-        padding-bottom: 90px; /* Clear floating dock */
+        padding-bottom: 90px;
+        /* Clear floating dock */
     }
 
     .nav-links a {
