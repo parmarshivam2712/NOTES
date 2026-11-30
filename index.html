@@ -129,9 +129,9 @@
     </style>
     <link rel="preload" href="notes_app.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="notes_app.css"></noscript>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=optional"
         rel="stylesheet" media="print" onload="this.media='all'">
-    <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=optional" rel="stylesheet"></noscript>
 
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6251583216936846"
         crossorigin="anonymous"></script>
@@ -222,6 +222,33 @@
             Clear All
         </button>
     </div>
+
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <div class="footer-logo">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                    </svg>
+                    <span>Aesthetic Notes</span>
+                </div>
+                <p class="footer-tagline">Capture reminders, lists, and thoughts instantly. 100% saved in your browser.
+                </p>
+            </div>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="features.html">Features</a>
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact Us</a>
+            </div>
+            <div class="footer-meta">
+                <p class="privacy-text">No personal data collected. Privacy-first local storage.</p>
+                <p class="copyright-text">&copy; 2026 Aesthetic Sticky Notes. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
 
     <script>
         let notepadPrefs = {};
@@ -910,40 +937,12 @@
             }
         }
 
-        document.addEventListener('DOMContentLoaded', () => {
-            initializeApp();
-            requestAnimationFrame(() => {
-                validateAllBounds();
-            });
+        initializeApp();
+        requestAnimationFrame(() => {
+            validateAllBounds();
         });
         window.addEventListener('load', validateAllBounds);
     </script>
-    <footer class="site-footer">
-        <div class="footer-container">
-            <div class="footer-brand">
-                <div class="footer-logo">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round">
-                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
-                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
-                    </svg>
-                    <span>Aesthetic Notes</span>
-                </div>
-                <p class="footer-tagline">Capture reminders, lists, and thoughts instantly. 100% saved in your browser.
-                </p>
-            </div>
-            <div class="footer-links">
-                <a href="index.html">Home</a>
-                <a href="features.html">Features</a>
-                <a href="about.html">About Us</a>
-                <a href="contact.html">Contact Us</a>
-            </div>
-            <div class="footer-meta">
-                <p class="privacy-text">No personal data collected. Privacy-first local storage.</p>
-                <p class="copyright-text">&copy; 2026 Aesthetic Sticky Notes. All rights reserved.</p>
-            </div>
-        </div>
-    </footer>
 
 </body>
 
