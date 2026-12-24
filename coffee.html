@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Buy Me a Coffee - Support Aesthetic Sticky Notes</title>
+    <link rel="canonical" href="https://get-sticky-notes.netlify.app/coffee.html">
     <meta name="description"
         content="Support the creator of Aesthetic Sticky Notes. Buy me a coffee, get in touch, or scan the QR code to donate.">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -174,7 +175,7 @@
         }
 
         .btn-phone {
-            background: #16a34a;
+            background: #15803d;
             color: #ffffff;
             box-shadow: 0 4px 14px rgba(22, 163, 74, 0.3);
         }
@@ -220,6 +221,9 @@
     </style>
 
     <script src="transitions.js" defer></script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,600..800&family=Figtree:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="editorial.css">
 </head>
 
 <body>
@@ -238,6 +242,7 @@
             <nav class="nav-links">
                 <a href="index.html" class="nav-link">Home</a>
                 <a href="features.html" class="nav-link">Features</a>
+                <a href="how-to-use.html" class="nav-link">How to Use</a>
                 <a href="about.html" class="nav-link">About Us</a>
                 <a href="contact.html" class="nav-link">Contact Us</a>
                 <a href="coffee.html" class="coffee-btn active">
@@ -266,8 +271,7 @@
 
             <!-- QR Code Card -->
             <div class="qr-wrapper">
-                <img src="qr.jpeg" alt="UPI Scan QR Code"
-                    onerror="this.src='https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay?pa=7862836484@naviaxis';">
+                <img src="qr.jpeg" alt="UPI Scan QR Code">
                 <div class="qr-scan-text">Scan QR to Support ❤️</div>
             </div>
 
@@ -342,8 +346,11 @@
             <div class="footer-links">
                 <a href="index.html">Home</a>
                 <a href="features.html">Features</a>
+                <a href="how-to-use.html">How to Use</a>
+                <a href="online-sticky-notes.html">Online Notes</a>
                 <a href="about.html">About Us</a>
                 <a href="contact.html">Contact Us</a>
+                <a href="partners.html">Partners</a>
             </div>
             <div class="footer-meta">
                 <p class="privacy-text">No personal data collected. Privacy-first local storage.</p>
@@ -354,9 +361,17 @@
 
     <script>
         function copyUPI(upiId) {
-            navigator.clipboard.writeText(upiId).then(() => {
-                alert("UPI ID copied to clipboard!");
-            });
+            const badge = document.querySelector('.upi-badge');
+            let status = document.getElementById('copy-status');
+            if (!status) {
+                status = document.createElement('p');
+                status.id = 'copy-status';
+                status.setAttribute('role', 'status');
+                badge.after(status);
+            }
+            const fail = () => { status.textContent = 'Could not copy. Please select the UPI ID and copy it.'; };
+            if (!navigator.clipboard) return fail();
+            navigator.clipboard.writeText(upiId).then(() => { status.textContent = 'UPI ID copied.'; }, fail);
         }
     </script>
 

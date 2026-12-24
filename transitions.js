@@ -16,6 +16,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 !href.startsWith('mailto:') &&
                 !href.startsWith('tel:') &&
                 link.getAttribute('target') !== '_blank' &&
+                !link.hasAttribute('download') &&
+                !e.shiftKey && !e.altKey && !e.defaultPrevented &&
+                !window.matchMedia('(prefers-reduced-motion: reduce)').matches &&
                 !e.metaKey && // Cmd / Win key
                 !e.ctrlKey // Ctrl key (open in new tab)
             ) {

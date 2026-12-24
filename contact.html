@@ -11,7 +11,7 @@
         content="contact aesthetic sticky notes, feedback, support, feature request, browser note app help">
     <meta name="robots" content="index, follow">
     <meta name="author" content="Aesthetic Sticky Notes">
-    <meta name="theme-color" content="#4c1d95">
+    <meta name="theme-color" content="#fcfdfb">
     <meta name="ga4-measurement-id" content="">
     <link rel="canonical" href="https://get-sticky-notes.netlify.app/contact.html">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -276,6 +276,9 @@
     </style>
     <script src="transitions.js" defer></script>
     <script src="analytics.js" defer></script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,600..800&family=Figtree:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="editorial.css">
 </head>
 
 <body>
@@ -297,8 +300,9 @@
             <nav class="nav-links">
                 <a href="index.html" class="nav-link">Home</a>
                 <a href="features.html" class="nav-link">Features</a>
+                <a href="how-to-use.html" class="nav-link">How to Use</a>
                 <a href="about.html" class="nav-link">About Us</a>
-                <a href="contact.html" class="nav-link active">Contact Us</a>
+                <a href="contact.html" class="nav-link active" aria-current="page">Contact Us</a>
                 <a href="coffee.html" class="coffee-btn">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                         stroke-linejoin="round">
@@ -433,8 +437,11 @@
             <div class="footer-links">
                 <a href="index.html">Home</a>
                 <a href="features.html">Features</a>
+                <a href="how-to-use.html">How to Use</a>
+                <a href="online-sticky-notes.html">Online Notes</a>
                 <a href="about.html">About Us</a>
                 <a href="contact.html">Contact Us</a>
+                <a href="partners.html">Partners</a>
             </div>
             <div class="footer-meta">
                 <p class="privacy-text">No personal data collected. Privacy-first local storage.</p>
@@ -444,11 +451,11 @@
     </footer>
 
     <!-- EmailJS SDK -->
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3.12.1/dist/email.min.js"></script>
     <script type="text/javascript">
         (function () {
             // EmailJS Public Key
-            emailjs.init("oxrfBhX8qtVZLpiXE");
+            if (window.emailjs) emailjs.init("oxrfBhX8qtVZLpiXE");
         })();
 
         const contactForm = document.getElementById('contact-form');
@@ -461,6 +468,7 @@
                 toast = document.createElement('div');
                 toast.id = 'contact-toast';
                 toast.className = 'custom-toast';
+                toast.setAttribute('role', 'status');
                 document.body.appendChild(toast);
             }
             toast.innerText = message;
@@ -488,17 +496,11 @@
                 message: document.getElementById('message').value
             };
 
-            // Step A: Send confirmation auto-reply email via EmailJS
-            emailjs.send('service_x5qtrup', 'template_dm0rbcr', templateParams)
-                .then(function () {
-                    console.log('User confirmation email sent successfully!');
-                    
-                    // Step B: Submit data to Netlify Forms via AJAX POST
-                    return fetch("/", {
-                        method: "POST",
-                        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-                        body: new URLSearchParams(new FormData(contactForm)).toString()
-                    });
+            // Save the message first; the auto-reply is best-effort and must not block it
+            fetch("/", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                    body: new URLSearchParams(new FormData(contactForm)).toString()
                 })
                 .then(function (response) {
                     if (response.ok) {
@@ -508,7 +510,11 @@
                                 page_path: window.location.pathname
                             });
                         }
-                        showToast("Message sent! A confirmation email has been sent to you.");
+                        if (window.emailjs) {
+                            emailjs.send('service_x5qtrup', 'template_dm0rbcr', templateParams)
+                                .catch(function (error) { console.warn('Auto-reply failed:', error); });
+                        }
+                        showToast("Message sent! Thank you for getting in touch.");
                         contactForm.reset();
                     } else {
                         throw new Error("Netlify form submission failed");

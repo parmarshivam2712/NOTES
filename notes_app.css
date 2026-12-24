@@ -254,7 +254,7 @@ body {
 }
 
 .seo-primary {
-    background: #5269f3;
+    background: #4a60e0;
     color: #ffffff;
 }
 
@@ -1218,3 +1218,7 @@ body.page-leaving {
     outline: 3px solid #c4b5fd;
     outline-offset: 3px;
 }
+.np-note-title:focus-visible { outline: 3px solid #7c3aed !important; outline-offset: 1px; }
+
+/* Readable inline links on dark surfaces */
+main a:not([class]), section a:not([class]) { color: #c4b5fd; }

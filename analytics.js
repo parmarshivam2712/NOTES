@@ -37,17 +37,6 @@
                 page_path: window.location.pathname
             });
         });
-
-        document.addEventListener('submit', function (event) {
-            const form = event.target;
-            if (!(form instanceof HTMLFormElement)) return;
-            if (form.id === 'contact-form' || form.dataset.analyticsLead === 'true') {
-                track('form_submit', {
-                    form_id: form.id || form.name || 'unknown',
-                    page_path: window.location.pathname
-                });
-            }
-        });
     }
 
     window.analyticsTrack = track;
