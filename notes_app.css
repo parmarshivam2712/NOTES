@@ -1149,3 +1149,56 @@ body.page-leaving {
         font-size: 0.82rem;
     }
 }
+
+.skip-link {
+    position: absolute;
+    left: 16px;
+    top: -48px;
+    z-index: 1000000;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #1e1b4b;
+    font-weight: 700;
+    transition: top 0.2s ease;
+}
+
+.skip-link:focus { top: 12px; }
+
+.seo-actions button {
+    min-height: 42px;
+    border: 0;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.homepage-introduction {
+    margin: 24px auto 72px;
+}
+
+.breadcrumbs {
+    margin: 18px auto 0;
+    width: min(100% - 40px, 920px);
+    color: #94a3b8;
+    font-size: 0.88rem;
+}
+
+.breadcrumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+}
+
+.breadcrumbs li + li::before {
+    content: "/";
+    margin-right: 8px;
+    color: #64748b;
+}
+
+.breadcrumbs a { color: #c4b5fd; }
+
+:focus-visible {
+    outline: 3px solid #c4b5fd;
+    outline-offset: 3px;
+}
