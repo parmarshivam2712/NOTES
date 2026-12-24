@@ -20,6 +20,7 @@
     <meta property="og:title" content="Online Sticky Notes – Free Browser-Based Notes">
     <meta property="og:description"
         content="Free online sticky notes for your browser. Create instant digital notes, to-do lists, and reminders with no account.">
+    <meta property="og:image" content="https://get-sticky-notes.netlify.app/og-image.svg">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -245,9 +246,13 @@
         }
     </style>
     <script src="transitions.js" defer></script>
+    <meta name="ga4-measurement-id" content="">
+    <script src="analytics.js" defer></script>
 </head>
 
 <body>
+
+    <a class="skip-link" href="#main-content">Skip to main content</a>
 
     <header class="main-navbar">
         <div class="nav-container">
@@ -280,7 +285,14 @@
         </div>
     </header>
 
-    <main>
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+            <li><a href="index.html">Home</a></li>
+            <li aria-current="page">Online Sticky Notes</li>
+        </ol>
+    </nav>
+
+    <main id="main-content">
         <section class="about-hero">
             <h1>Online Sticky Notes</h1>
             <p>Your browser is now a powerful, private digital notepad. Free online sticky notes designed for fast, frictionless task management.</p>
