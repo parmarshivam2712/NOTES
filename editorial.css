@@ -56,7 +56,7 @@ body .site-footer::after{content:"Stick around.";display:block;text-align:center
 body :focus-visible{outline:3px solid var(--pen)!important;outline-offset:3px}
 body :is(.site-footer,.main-navbar,#dock,.footer-cta,.mission-section) :focus-visible{outline-color:var(--lime)!important}
 @media(min-width:1100px){body .homepage-introduction{margin-left:5vw;max-width:min(860px,60vw)}}
-@media(max-width:768px){html body .main-navbar{border-radius:24px}body .nav-links{flex-wrap:wrap;justify-content:center;gap:2px}body .nav-links a{min-height:36px;padding:7px 11px}body :is(.about-hero,.contact-hero){border-radius:24px 24px 56px 24px}}
+@media(max-width:768px){html body .main-navbar{border-radius:999px;padding:8px 12px}html body .nav-container{flex-direction:row;justify-content:space-between;align-items:center;flex-wrap:nowrap;padding:0;gap:10px}html body .nav-logo{font-size:1.15rem}html body .nav-logo span{display:inline}html body .nav-links{display:none}body :is(.about-hero,.contact-hero){border-radius:24px 24px 56px 24px}}
 @media(prefers-reduced-motion:reduce){@view-transition{navigation:none}*{transition:none!important;animation:none!important}}
 html body :is(.seo-primary,.seo-secondary){padding:12px 24px;display:inline-flex;align-items:center}
 
@@ -101,3 +101,37 @@ body :is(.about-hero,.contact-hero,.homepage-introduction,.coffee-card){animatio
 body .upi-badge{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px}html body .upi-badge .upi-copy-btn{position:static;transform:none;margin:0;flex:none}
 html body .upi-badge{width:100%;max-width:100%;height:auto;overflow:visible;box-sizing:border-box;padding:8px}html body .upi-badge span{flex:0 1 auto;min-width:0;width:auto;overflow:visible;overflow-wrap:anywhere}
 html body .upi-copy-btn{display:inline-flex;align-items:center;justify-content:center}html body .upi-copy-btn svg{position:static;margin:0;flex:none}
+/* mobile drawer & folded-note menu button */
+.nav-toggle{display:none}
+.mobile-drawer{display:none}
+@media(max-width:768px){
+  html body .nav-toggle{display:inline-flex;align-items:center;gap:8px;background:var(--lime);color:var(--ink)!important;border:0;border-radius:999px;padding:8px 14px;min-height:40px;font:700 .9rem var(--sans);cursor:pointer;flex-shrink:0;transition:transform .2s cubic-bezier(.16,1,.3,1),background-color .2s}
+  .nav-toggle:active{transform:scale(.94)}
+  .nav-toggle-icon{width:18px;height:18px;flex-shrink:0;transition:transform .35s cubic-bezier(.16,1,.3,1)}
+  .nav-toggle.is-active .nav-toggle-icon{transform:rotate(-8deg) scale(.94)}
+  .nav-toggle .icon-line-1,.nav-toggle .icon-line-2{transition:transform .3s cubic-bezier(.16,1,.3,1),opacity .2s}
+  .nav-toggle.is-active .icon-line-1{transform:translateY(2px)}
+  .nav-toggle.is-active .icon-line-2{opacity:.45}
+  .mobile-drawer{display:flex;position:fixed;inset:0;z-index:2147483647;justify-content:flex-end;background:rgba(27,16,56,.46);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .32s cubic-bezier(.16,1,.3,1)}
+  .mobile-drawer.is-open{opacity:1;pointer-events:auto}
+  .drawer-inner{width:min(100vw,420px);height:100%;background:radial-gradient(circle at 90% 8%,rgba(205,245,100,.14),transparent 46%),radial-gradient(circle at 12% 92%,rgba(58,39,217,.24),transparent 52%),var(--ink);color:#fff!important;padding:20px 24px max(28px,env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;justify-content:space-between;overflow-y:auto;border-left:1px solid rgba(255,255,255,.1);clip-path:circle(0% at calc(100% - 36px) 34px);transform:translateX(20px);transition:clip-path .48s cubic-bezier(.16,1,.3,1),transform .48s cubic-bezier(.16,1,.3,1)}
+  .mobile-drawer.is-open .drawer-inner{clip-path:circle(155% at calc(100% - 36px) 34px);transform:translateX(0)}
+  .drawer-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,.12)}
+  html body .drawer-logo{color:#fff!important;font-family:var(--serif);font-weight:800;font-size:1.2rem}
+  html body .drawer-logo svg{stroke:var(--lime);color:var(--lime)}
+  html body .drawer-close-btn{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);color:#fff!important;border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:8px 14px;min-height:40px;font:700 .88rem var(--sans);cursor:pointer;transition:background-color .2s,transform .2s}
+  .drawer-close-btn:active{transform:scale(.94)}
+  .drawer-close-btn svg{width:16px;height:16px;stroke:currentColor}
+  .drawer-links{display:flex;flex-direction:column;gap:6px;margin:28px 0 auto}
+  html body .drawer-links a{font-family:var(--serif)!important;font-size:clamp(1.75rem,6.8vw,2.25rem);font-weight:700;letter-spacing:-.03em;line-height:1.2;text-decoration:none;color:#fff!important;padding:10px 14px;border-radius:16px;display:flex;align-items:center;justify-content:space-between;opacity:0;transform:translateX(22px);transition:opacity .38s cubic-bezier(.16,1,.3,1) calc(var(--i,0) * 45ms + 90ms),transform .38s cubic-bezier(.16,1,.3,1) calc(var(--i,0) * 45ms + 90ms),background-color .2s}
+  .mobile-drawer.is-open .drawer-links a{opacity:1;transform:translateX(0)}
+  .drawer-links a:hover,.drawer-links a:focus-visible{background:rgba(255,255,255,.09)}
+  html body .drawer-links a.active{color:var(--lime)!important;background:rgba(205,245,100,.11)}
+  .drawer-links a.active:not(.coffee-btn)::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--lime);flex-shrink:0}
+  html body .drawer-links a.coffee-btn{margin-top:18px;font-family:var(--sans)!important;font-size:1.05rem;font-weight:700;justify-content:center;gap:10px;background:var(--lime);color:var(--ink)!important;border-radius:999px;padding:14px 20px;min-height:52px}
+  .drawer-links a.coffee-btn svg{width:18px;height:18px;stroke:currentColor}
+  html body .drawer-footer{margin-top:24px;padding-top:16px;border-top:1px solid rgba(255,255,255,.12);font-size:.86rem;color:rgba(255,255,255,.72)!important}
+  html.nav-drawer-open,html.nav-drawer-open body{overflow:hidden}
+  html.nav-drawer-open #dock{opacity:0;pointer-events:none;transition:opacity .2s}
+}
+@media(prefers-reduced-motion:reduce){.drawer-inner,.drawer-links a,.mobile-drawer{clip-path:none!important;transform:none!important;transition:none!important}}
