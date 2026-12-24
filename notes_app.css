@@ -190,7 +190,7 @@ body {
 }
 
 #desktop {
-    order: 1;
+    order: 2;
 }
 
 .seo-shell {
@@ -836,6 +836,15 @@ body {
         flex-wrap: wrap;
         gap: 6px;
     }
+
+    .homepage-introduction {
+        margin: 16px auto 8px;
+        padding: 22px 20px;
+    }
+
+    .homepage-introduction .seo-features {
+        grid-template-columns: 1fr;
+    }
 }
 
 /* Navigation Bar Styling */
@@ -1173,7 +1182,14 @@ body.page-leaving {
 }
 
 .homepage-introduction {
-    margin: 24px auto 72px;
+    order: 1;
+    margin: 24px auto 16px;
+    width: min(calc(100% - 32px), 920px);
+}
+
+#desktop {
+    order: 2;
+    min-height: 60vh;
 }
 
 .breadcrumbs {
