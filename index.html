@@ -388,8 +388,52 @@
             localStorage.removeItem('webapp_savedNotesMap');
             savedNotesMap = {};
             document.getElementById('desktop').innerHTML = '';
+            clearFocusedNotes();
             showCustomToast("All notes cleared!");
         }
+
+        const focusBackdrop = document.createElement('div');
+        focusBackdrop.id = 'note-focus-backdrop';
+        focusBackdrop.setAttribute('aria-hidden', 'true');
+        document.body.appendChild(focusBackdrop);
+
+        function updateNoteFocusState() {
+            const active = document.querySelector('.custom-floating-notepad.is-focused, .custom-floating-notepad.is-hovered');
+            document.body.classList.toggle('note-focus-active', Boolean(active));
+        }
+
+        function setFocusedNote(targetNote) {
+            document.querySelectorAll('.custom-floating-notepad.is-focused').forEach(n => {
+                if (n !== targetNote) n.classList.remove('is-focused');
+            });
+            if (targetNote) {
+                targetNote.classList.add('is-focused');
+                targetNote.style.zIndex = ++activeZIndex;
+            }
+            updateNoteFocusState();
+        }
+
+        function clearFocusedNotes() {
+            document.querySelectorAll('.custom-floating-notepad.is-focused, .custom-floating-notepad.is-hovered').forEach(n => {
+                n.classList.remove('is-focused', 'is-hovered');
+            });
+            if (document.activeElement && document.activeElement.closest('.custom-floating-notepad')) {
+                document.activeElement.blur();
+            }
+            updateNoteFocusState();
+        }
+
+        document.addEventListener('pointerdown', (e) => {
+            if (!e.target.closest('.custom-floating-notepad')) {
+                clearFocusedNotes();
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && document.body.classList.contains('note-focus-active')) {
+                clearFocusedNotes();
+            }
+        });
 
         function spawnNotepad(existingId = null, initialText = "", customTitle = null, cachedBounds = null) {
             const isExistingNote = Boolean(existingId && savedNotesMap[existingId]);
@@ -412,6 +456,7 @@
 
             const noteEl = document.createElement('div');
             noteEl.className = 'custom-floating-notepad';
+            noteEl.tabIndex = -1;
             noteEl.dataset.noteId = noteId;
             noteEl.dataset.theme = notepadPrefs.theme || 'light';
 
@@ -561,21 +606,39 @@
             textarea.value = noteData.text;
             applyStylesToNote(noteEl, textarea);
 
-            noteEl.addEventListener('mousedown', () => { noteEl.style.zIndex = ++activeZIndex; });
-            newBtn.addEventListener('click', () => { spawnNotepad(); });
+            noteEl.addEventListener('pointerdown', () => setFocusedNote(noteEl));
+            noteEl.addEventListener('focusin', () => setFocusedNote(noteEl));
+            noteEl.addEventListener('mouseenter', () => {
+                if (window.matchMedia('(hover: hover)').matches && !document.querySelector('.custom-floating-notepad.is-focused')) {
+                    noteEl.classList.add('is-hovered');
+                    updateNoteFocusState();
+                }
+            });
+            noteEl.addEventListener('mouseleave', () => {
+                noteEl.classList.remove('is-hovered');
+                updateNoteFocusState();
+            });
+            newBtn.addEventListener('click', () => {
+                const created = spawnNotepad();
+                if (created) setFocusedNote(created);
+            });
 
             closeBtn.addEventListener('click', () => {
                 clearTimeout(typingTimer);
                 const deleted = { ...savedNotesMap[noteId], text: textarea.value, title: titleEl.innerText };
+                noteEl.classList.remove('is-focused', 'is-hovered');
                 noteEl.style.opacity = '0';
                 noteEl.style.transform = 'scale(0.9)';
+                updateNoteFocusState();
                 setTimeout(() => {
                     noteEl.remove();
                     delete savedNotesMap[noteId];
+                    updateNoteFocusState();
                     showCustomToast('Note deleted', 'Undo', () => {
                         savedNotesMap[noteId] = deleted;
                         safeSet('webapp_savedNotesMap', JSON.stringify(savedNotesMap));
-                        spawnNotepad(noteId);
+                        const restored = spawnNotepad(noteId);
+                        if (restored) setFocusedNote(restored);
                     });
                     if (!isPlayground) {
                         safeSet('webapp_savedNotesMap', JSON.stringify(savedNotesMap));
@@ -726,6 +789,7 @@
                 saveAndApplyGlobal(); 
             }
 
+            return noteEl;
         }
 
         function applyStylesToNote(noteEl, textarea) {
