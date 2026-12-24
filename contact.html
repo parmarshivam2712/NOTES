@@ -21,6 +21,7 @@
     <meta property="og:title" content="Contact Us - Aesthetic Sticky Notes">
     <meta property="og:description"
         content="Have questions or suggestions? Reach out to the team behind Aesthetic Sticky Notes.">
+    <meta property="og:image" content="https://get-sticky-notes.netlify.app/og-image.svg">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -222,11 +223,64 @@
         .custom-toast.error {
             background: rgba(239, 68, 68, 0.95);
         }
+
+        /* Skip Link Style */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 20px;
+            background: #4c1d95;
+            color: #ffffff;
+            padding: 10px 15px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: top 0.3s ease;
+            z-index: 100;
+        }
+
+        .skip-link:focus {
+            top: 10px;
+        }
+
+        /* Breadcrumbs Style */
+        .breadcrumbs {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .breadcrumbs ol {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            gap: 8px;
+        }
+
+        .breadcrumbs li {
+            color: #cbd5e1;
+            font-size: 0.9rem;
+        }
+
+        .breadcrumbs a {
+            color: #a78bfa;
+            text-decoration: none;
+        }
+
+        .breadcrumbs a:hover {
+            text-decoration: underline;
+        }
     </style>
     <script src="transitions.js" defer></script>
+    <script src="analytics.js" defer></script>
 </head>
 
 <body>
+
+    <!-- Skip Link for Accessibility -->
+    <a class="skip-link" href="#main-content">Skip to main content</a>
 
     <!-- Main Navigation Bar -->
     <header class="main-navbar">
@@ -259,7 +313,15 @@
         </div>
     </header>
 
-    <main>
+    <!-- Breadcrumbs Navigation -->
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+            <li><a href="index.html">Home</a></li>
+            <li aria-current="page">Contact</li>
+        </ol>
+    </nav>
+
+    <main id="main-content">
         <!-- Hero Banner -->
         <section class="contact-hero">
             <h1>Get in Touch</h1>
@@ -317,21 +379,22 @@
 
             <!-- Right Side: Interactive Form -->
             <div class="contact-form-wrapper">
-                <form id="contact-form" name="contact" method="POST" data-netlify="true">
+                <form id="contact-form" name="contact" method="POST" data-netlify="true" data-analytics-lead="true">
                     <input type="hidden" name="form-name" value="contact" />
 
                     <div class="form-group">
                         <label for="name">Your Name</label>
-                        <input type="text" id="name" name="name" placeholder="John Doe" required />
+                        <input type="text" id="name" name="name" placeholder="John Doe" autocomplete="name" minlength="2"
+                            maxlength="80" required />
                     </div>
 
                     <div class="form-group">
                         <label for="email">Email Address</label>
-                        <input type="email" id="email" name="email" placeholder="john@example.com" required />
+                        <input type="email" id="email" name="email" placeholder="john@example.com" autocomplete="email" maxlength="120" required />
                     </div>
 
                     <div class="form-group">
-                        <label for="subject">Topic</label>
+                        <label for="topic">Topic</label>
                         <select id="topic" name="topic" required>
                             <option value="" disabled selected>Select a topic...</option>
                             <option value="General Feedback">General Feedback</option>
@@ -344,7 +407,7 @@
                     <div class="form-group">
                         <label for="message">Message</label>
                         <textarea id="message" name="message" placeholder="Type your message here..."
-                            required></textarea>
+                            minlength="10" maxlength="2000" required></textarea>
                     </div>
 
                     <button type="submit" class="submit-btn" id="submit-btn">Send Message</button>
@@ -438,6 +501,12 @@
                 })
                 .then(function (response) {
                     if (response.ok) {
+                        if (typeof window.analyticsTrack === 'function') {
+                            window.analyticsTrack('generate_lead', {
+                                lead_type: 'contact_form',
+                                page_path: window.location.pathname
+                            });
+                        }
                         showToast("Message sent! A confirmation email has been sent to you.");
                         contactForm.reset();
                     } else {
