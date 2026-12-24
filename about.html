@@ -20,6 +20,7 @@
     <meta property="og:title" content="About Us - Aesthetic Sticky Notes">
     <meta property="og:description"
         content="Simple, fast, and privacy-first digital sticky notes designed right inside your web browser.">
+    <meta property="og:image" content="https://get-sticky-notes.netlify.app/og-image.svg">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -54,6 +55,50 @@
             min-height: 100vh;
             display: flex;
             flex-direction: column;
+        }
+
+        /* Skip link */
+        .skip-link {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 1px;
+            height: 1px;
+            padding: 8px;
+            overflow: hidden;
+            clip: rect(1px, 1px, 1px, 1px);
+            white-space: nowrap;
+            background-color: #4c1d95;
+            color: white;
+            border-radius: 4px;
+        }
+
+        .skip-link:focus {
+            position: static;
+            width: auto;
+            height: auto;
+            clip: auto;
+            white-space: normal;
+        }
+
+        /* Breadcrumbs */
+        .breadcrumb {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            padding: 16px 0;
+            font-size: 0.9rem;
+            color: #cbd5e1;
+        }
+
+        .breadcrumb a {
+            color: #a78bfa;
+            text-decoration: none;
+        }
+
+        .breadcrumb svg {
+            margin: 0 8px;
+            fill: currentColor;
         }
 
         /* Fluid hero and sections */
@@ -249,9 +294,13 @@
         }
     </style>
     <script src="transitions.js" defer></script>
+    <meta name="ga4-measurement-id" content="">
+    <script src="analytics.js" defer></script>
 </head>
 
 <body>
+
+    <a class="skip-link" href="#main-content">Skip to main content</a>
 
     <header class="main-navbar">
         <div class="nav-container">
@@ -283,12 +332,19 @@
         </div>
     </header>
 
-    <main>
+    <main id="main-content">
         <section class="about-hero">
             <h1>About Aesthetic Sticky Notes</h1>
             <p>Aesthetic Sticky Notes was created to simplify daily productivity. No heavy app downloads, no continuous
                 sign-ins, and zero privacy compromises.</p>
         </section>
+
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <ol>
+                <li><a href="index.html">Home</a></li>
+                <li aria-current="page">About</li>
+            </ol>
+        </nav>
 
         <section class="about-grid">
             <div class="about-card">
