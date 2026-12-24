@@ -948,21 +948,6 @@ body {
     height: 16px;
 }
 
-/* Page Transition Animations */
-body {
-    opacity: 1;
-    transition: opacity 0.25s cubic-bezier(0.25, 1, 0.5, 1), transform 0.25s cubic-bezier(0.25, 1, 0.5, 1);
-}
-
-body.page-loaded {
-    opacity: 1;
-}
-
-body.page-leaving {
-    opacity: 0;
-    transform: translateY(-8px);
-}
-
 /* Site-Wide Footer Styling */
 .site-footer {
     background: #070a12;
