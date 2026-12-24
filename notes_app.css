@@ -442,6 +442,7 @@ body {
 
 .custom-floating-notepad {
     position: fixed;
+    z-index: 1000010;
     width: 600px;
     height: 360px;
     resize: none;
@@ -469,7 +470,6 @@ body {
 .custom-floating-notepad.is-hovered,
 .custom-floating-notepad.is-focused,
 .custom-floating-notepad:focus-within {
-    z-index: 1000005 !important;
     box-shadow: 0 32px 64px rgba(15, 23, 42, 0.36), 0 0 0 2px var(--np-accent);
 }
 
