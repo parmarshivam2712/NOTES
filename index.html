@@ -133,8 +133,6 @@
         rel="stylesheet" media="print" onload="this.media='all'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=optional" rel="stylesheet"></noscript>
 
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6251583216936846"
-        crossorigin="anonymous"></script>
     <script src="transitions.js" defer></script>
 </head>
 
@@ -833,11 +831,9 @@
         function clampDockPosition(left, top) {
             const header = document.querySelector('.main-navbar');
             const footer = document.querySelector('.site-footer');
-            const minY = header ? header.getBoundingClientRect().bottom + 6 : 6;
-            const footerTop = (footer && footer.getBoundingClientRect().top > 0 && footer.getBoundingClientRect().top < window.innerHeight)
-                ? footer.getBoundingClientRect().top 
-                : window.innerHeight;
-            const maxY = footerTop - dock.offsetHeight - 8;
+            const minY = header ? header.getBoundingClientRect().bottom + DOCK_MARGIN : DOCK_MARGIN;
+            const maxY = (footer ? footer.getBoundingClientRect().top : window.innerHeight) - dock.offsetHeight - DOCK_MARGIN;
+
             const minX = 8;
             const maxX = Math.max(minX, window.innerWidth - dock.offsetWidth - 8);
             return {
