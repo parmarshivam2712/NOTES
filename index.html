@@ -12,6 +12,7 @@
         content="sticky notes app, online sticky notes, browser notepad, digital sticky notes, note taking web app, local note storage">
     <meta name="robots" content="index, follow">
     <meta name="author" content="Aesthetic Sticky Notes">
+    <meta name="ga4-measurement-id" content="">
     <meta name="theme-color" content="#4c1d95">
     <link rel="canonical" href="https://get-sticky-notes.netlify.app/">
     <link rel="robots" href="robots.txt">
@@ -134,33 +135,29 @@
     <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=optional" rel="stylesheet"></noscript>
 
     <script src="transitions.js" defer></script>
+    <script src="analytics.js" defer></script>
 </head>
 
 <body>
 
-    <div class="seo-shell" style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); border: 0;">
+    <div class="seo-shell homepage-introduction">
+        <p class="seo-kicker">Free browser workspace</p>
         <h1>Free Online Sticky Notes</h1>
-        <p>Create, organize, drag, resize and customize sticky notes directly in your browser. No signup or installation required. Aesthetic Sticky Notes makes it easy.</p>
-        
-        <h2>Create Sticky Notes Instantly</h2>
-        <p>Your browser is your notepad. Capture your thoughts immediately.</p>
-        
-        <h2>Why Use Our Online Sticky Notes?</h2>
-        <h3>No Signup Required</h3>
-        <h3>Save Notes in Your Browser</h3>
-        <h3>Drag and Resize Notes</h3>
-        <h3>Customize Note Colors</h3>
-        <h3>Works on Desktop and Mobile</h3>
-        
-        <h2>What Can You Use Sticky Notes For?</h2>
-        <h3>To-Do Lists</h3>
-        <h3>Quick Reminders</h3>
-        <h3>Shopping Lists</h3>
-        <h3>Meeting Notes</h3>
-        <h3>Ideas and Brainstorming</h3>
-        
-        <h2>How Online Sticky Notes Work</h2>
-        <p>We use HTML5 localStorage to save your notes right in your browser securely.</p>
+        <p class="seo-intro">Create, organize, drag, resize and customize sticky notes directly in your browser. No signup or installation required.</p>
+        <div class="seo-actions">
+            <button class="seo-primary" type="button" data-analytics="cta_create_note" onclick="spawnNotepad()">Create a note</button>
+            <a class="seo-secondary" href="features.html" data-analytics="cta_view_features">Explore features</a>
+        </div>
+
+        <h2>What can you organize?</h2>
+        <div class="seo-features">
+            <article><h3>To-do lists</h3><p>Keep daily priorities visible while you work.</p></article>
+            <article><h3>Quick reminders</h3><p>Capture ideas before they get lost.</p></article>
+            <article><h3>Meeting notes</h3><p>Arrange separate notes for projects and discussions.</p></article>
+        </div>
+
+        <h2>Why use Aesthetic Sticky Notes?</h2>
+        <p>No account is required, and notes remain in your browser. Learn <a href="how-to-use.html">how to use the workspace</a>, compare <a href="features.html">all features</a>, or <a href="contact.html">contact the team</a>.</p>
     </div>
 
     <header class="main-navbar">
