@@ -444,9 +444,9 @@ body {
     position: fixed;
     width: 600px;
     height: 360px;
-    resize: both;
-    min-width: 280px;
-    min-height: 200px;
+    resize: none;
+    min-width: 220px;
+    min-height: 160px;
     max-width: calc(100vw - 20px);
     max-height: calc(100vh - 140px);
     background-color: var(--np-bg);
@@ -462,15 +462,72 @@ body {
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-    transition: background-color 0.4s ease, border-color 0.4s ease, color 0.4s ease;
+    transition: background-color 0.4s ease, border-color 0.4s ease, color 0.4s ease, box-shadow 0.25s ease, transform 0.25s ease;
     animation: notepadPopIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
+.custom-floating-notepad.is-hovered,
+.custom-floating-notepad.is-focused,
+.custom-floating-notepad:focus-within {
+    z-index: 1000005 !important;
+    box-shadow: 0 32px 64px rgba(15, 23, 42, 0.36), 0 0 0 2px var(--np-accent);
+}
+
+#note-focus-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1000000;
+    background: rgba(15, 23, 42, 0.24);
+    backdrop-filter: blur(7px);
+    -webkit-backdrop-filter: blur(7px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+body.note-focus-active #note-focus-backdrop {
+    opacity: 1;
+}
+
 .custom-floating-notepad::-webkit-resizer {
-    background-color: transparent;
-    border-left: 20px solid transparent;
-    border-bottom: 20px solid var(--np-border);
-    border-bottom-right-radius: 16px;
+    display: none;
+}
+
+.np-resize-handle {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    padding: 6px;
+    cursor: nwse-resize;
+    touch-action: none;
+    color: var(--np-btn-icon);
+    opacity: 0.65;
+    z-index: 5;
+    transition: opacity 0.2s ease, color 0.2s ease;
+}
+
+.np-resize-handle:hover,
+.np-resize-handle:active {
+    opacity: 1;
+    color: var(--np-accent);
+}
+
+.np-resize-handle svg {
+    width: 14px;
+    height: 14px;
+    pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #note-focus-backdrop,
+    .custom-floating-notepad {
+        transition: none !important;
+    }
 }
 
 .notepad-header {
@@ -759,15 +816,18 @@ body {
 /* Mobile Responsiveness for Floating Notepad & Dock */
 @media (max-width: 640px) {
     .custom-floating-notepad {
-        width: calc(100vw - 20px) !important;
-        max-width: calc(100vw - 20px) !important;
-        min-width: 260px !important;
-        height: min(60vh, 420px) !important;
-        resize: none;
+        width: calc(100vw - 20px);
+        max-width: calc(100vw - 20px);
+        min-width: 220px;
+        min-height: 160px;
+        height: min(55vh, 360px);
     }
 
-    .custom-floating-notepad::-webkit-resizer {
-        display: none;
+    .np-resize-handle {
+        width: 34px;
+        height: 34px;
+        padding: 7px;
+        opacity: 0.85;
     }
 
     .notepad-header {
